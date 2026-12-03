@@ -189,8 +189,9 @@ async function loadShops(c){
   $("shops").innerHTML="";
   window.CATIM=window.CATIM||{"restaurant":"1-v2-restaurants.jpg","pharmacy":"6-pharmacy.jpg","home_cooking":"3-v2-home.jpg","supermarket":"4-v2-supermarket.jpg","produce":"2-v2-produce.jpg","poultry":"5-v2-chicken.jpg","baladi_meat":"7-meat.jpg","imported_meat":"6-v2-imported.jpg","services":"10-services.jpg"};window.CATTT={"restaurant":"مطاعم","pharmacy":"صيدليات","home_cooking":"ركن الأكل البيتي","supermarket":"سوبر ماركت وصلة","produce":"سوق وصلة","poultry":"فراخ","baladi_meat":"لحمة بلدي","imported_meat":"لحمة مستوردة","services":"خدمات أخرى"};
   $("catban").innerHTML=CATIM[c]?`<div class="pc ban"><img class="pci" src="${CATIM[c]}" alt=""><b>${CATTT[c]}</b></div>`:"";
-  const {data:m}=await db.from("merchants").select("id,name,area,logo_url,source_note,phone").eq("category",c).eq("is_active",true).order("name");
+  let {data:m}=await db.from("merchants").select("id,name,area,logo_url,source_note,phone").eq("category",c).eq("is_active",true).order("name");
   const LG=await window.LGP;
+  if(c==="restaurant"&&m)m=m.filter(x=>(window.MENUF&&window.MENUF[x.id])||(window.MENUS&&window.MENUS[x.id]));
   if(tok!==window.LST)return;
   const ec=$("emptycard");if(ec)ec.hidden=!!(m&&m.length);if(!m||!m.length)return;
   let pr=[];{const _ids=m.map(x=>x.id);for(let f=0;;f+=1000){const {data:pg}=await db.from("products").select("id,merchant_id,name,price,section").in("merchant_id",_ids).eq("is_available",true).order("name").order("id").range(f,f+999);if(!pg||!pg.length)break;pr=pr.concat(pg);if(pg.length<1000)break;}}
