@@ -51,16 +51,16 @@ body.mkt main,body.mkt #catv{max-width:1200px!important}
 <main>
 <div id="app">
   <div id="homev">
-    <div class="hero"><img src="1-hero.jpg" alt=""><div class="hshade"></div><div class="htx"><h2>إيه اللي محتاجه النهارده؟</h2><p>بنوصل في الورديان الأول، وبعدها إسكندرية كلها</p><button type="button" class="hbtn" onclick="document.querySelector('[data-c=anywhere]').click()">اطلب الآن</button></div></div>
+    <div class="hero"><img src="1-hero.jpg" alt=""><div class="hshade"></div><div class="htx"><h2>وصلة — كل حاجة توصلك لحد باب بيتك</h2><p>بنوصل في الورديان الأول، وبعدها إسكندرية كلها</p><button type="button" class="hbtn" onclick="document.querySelector('[data-c=anywhere]').click()">اطلب الآن</button></div></div>
     <div class="grid">
-      <button class="tile pc t1" data-c="restaurant"><img class="pci" src="2-restaurants.jpg" alt=""><b>مطاعم</b></button>
+      <button class="tile pc t5" data-c="produce"><img class="pci" src="2-v2-produce.jpg" alt=""><b>سوق وصلة</b></button>
+      <button class="tile pc t3" data-c="home_cooking"><img class="pci" src="3-v2-home.jpg" alt=""><b>ركن الأكل البيتي</b></button>
+      <button class="tile pc t1" data-c="restaurant"><img class="pci" src="1-v2-restaurants.jpg" alt=""><b>مطاعم</b></button>
       <button class="tile pc t2" data-c="pharmacy"><img class="pci" src="6-pharmacy.jpg" alt=""><b>صيدليات</b></button>
-      <button class="tile pc t3" data-c="home_cooking"><img class="pci" src="3-home.jpg" alt=""><b>ركن الأكل البيتي</b></button>
-      <button class="tile pc t4" data-c="supermarket"><img class="pci" src="4-supermarket.jpg" alt=""><b>سوبر ماركت وصلة</b></button>
-      <button class="tile pc t5" data-c="produce"><img class="pci" src="5-produce.jpg" alt=""><b>سوق وصلة</b></button>
-      <button class="tile pc t6" data-c="poultry"><img class="pci" src="9-chicken.jpg" alt=""><b>فراخ</b></button>
+      <button class="tile pc t4" data-c="supermarket"><img class="pci" src="4-v2-supermarket.jpg" alt=""><b>سوبر ماركت وصلة</b></button>
+      <button class="tile pc t6" data-c="poultry"><img class="pci" src="5-v2-chicken.jpg" alt=""><b>فراخ</b></button>
       <button class="tile pc t7" data-c="baladi_meat"><img class="pci" src="7-meat.jpg" alt=""><b>لحمة بلدي</b></button>
-      <button class="tile pc t8" data-c="imported_meat"><img class="pci" src="8-imported.jpg" alt=""><b>لحمة مستوردة</b></button>
+      <button class="tile pc t8" data-c="imported_meat"><img class="pci" src="6-v2-imported.jpg" alt=""><b>لحمة مستوردة</b></button>
       <button class="tile pc t9" data-c="services"><img class="pci" src="10-services.jpg" alt=""><b>خدمات أخرى</b></button>
       <button class="tile last" data-c="anywhere"><span>📝</span>اطلب أي حاجة من أي مكان</button>
     </div>
@@ -182,7 +182,7 @@ function mktGo(){const t=($("mkt").value||"").trim();if(!t){$("mkt").focus();ret
 async function loadShops(c){
   const tok=(window.LST=(window.LST||0)+1);
   $("shops").innerHTML="";
-  window.CATIM=window.CATIM||{"restaurant":"2-restaurants.jpg","pharmacy":"6-pharmacy.jpg","home_cooking":"3-home.jpg","supermarket":"4-supermarket.jpg","produce":"5-produce.jpg","poultry":"9-chicken.jpg","baladi_meat":"7-meat.jpg","imported_meat":"8-imported.jpg","services":"10-services.jpg"};window.CATTT={"restaurant":"مطاعم","pharmacy":"صيدليات","home_cooking":"ركن الأكل البيتي","supermarket":"سوبر ماركت وصلة","produce":"سوق وصلة","poultry":"فراخ","baladi_meat":"لحمة بلدي","imported_meat":"لحمة مستوردة","services":"خدمات أخرى"};
+  window.CATIM=window.CATIM||{"restaurant":"1-v2-restaurants.jpg","pharmacy":"6-pharmacy.jpg","home_cooking":"3-v2-home.jpg","supermarket":"4-v2-supermarket.jpg","produce":"2-v2-produce.jpg","poultry":"5-v2-chicken.jpg","baladi_meat":"7-meat.jpg","imported_meat":"6-v2-imported.jpg","services":"10-services.jpg"};window.CATTT={"restaurant":"مطاعم","pharmacy":"صيدليات","home_cooking":"ركن الأكل البيتي","supermarket":"سوبر ماركت وصلة","produce":"سوق وصلة","poultry":"فراخ","baladi_meat":"لحمة بلدي","imported_meat":"لحمة مستوردة","services":"خدمات أخرى"};
   $("catban").innerHTML=CATIM[c]?`<div class="pc ban"><img class="pci" src="${CATIM[c]}" alt=""><b>${CATTT[c]}</b></div>`:"";
   const {data:m}=await db.from("merchants").select("id,name,area,logo_url,source_note,phone").eq("category",c).eq("is_active",true).order("name");
   const LG=await window.LGP;
