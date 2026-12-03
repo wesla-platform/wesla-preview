@@ -157,6 +157,7 @@ async function refresh(){
   const itemsOf=o=>(oit||[]).filter(i=>i.order_id===o.id);
   const body=o=>{const it=itemsOf(o);if(!it.length)return `<p>${E(o.request_text)}</p>`;return `<div class="oitems">`+it.map(i=>`<div class="oi"><span>${E(i.name)} × ${+i.qty}</span><b>${i.unit_price!=null?(+i.unit_price*+i.qty)+" ج.م":"السعر يتحدد مع الفاتورة"}</b></div>`).join("")+`</div>`;};
   $("orders").innerHTML=(data||[]).map(o=>`<div class="card"><span class="st">${S[o.status]||o.status}</span>${stepper(o.status)}
+  <p>منطقة التوصيل: ${E(((AREAS||[]).find(x=>x.id===o.delivery_area_id)||{}).name||o.delivery_area||"-")}</p><p>منطقة سكنك: ${E(((AREAS||[]).find(x=>x.id===$("home").value)||{}).name||"-")}</p>
   ${body(o)}${o.delivery_fee!=null?`<p>رسوم التوصيل: ${o.delivery_fee} ج.م</p>`:`<p>رسوم التوصيل تتحدد مع الفاتورة</p>`}${o.grand_total!=null?`<p>الإجمالي: ${o.grand_total} ج.م</p>`:""}
   ${o.status==="quoted"?`<button onclick="ans('${o.id}','customer_approved')">موافق</button><button class="alt" onclick="ans('${o.id}','customer_rejected')">رفض</button>`:""}<button class="back" onclick="again('${o.id}')">اطلب تاني</button></div>`).join("");ORD=data||[];
 }
@@ -187,10 +188,12 @@ $("send").onclick=async()=>{
   const ph=($("phone").value||"").replace(/[^0-9]/g,"");if(!phoneToEmail(ph))return badPhone();
   if(!$("req").value.trim())return alert("اكتب طلبك");
   if(!$("home").value)return alert("اختار منطقة سكنك");
+  if(!$("dest").value)return alert("اختار منطقة التوصيل");
+  if($("dest").value==="other"&&!$("addr").value.trim())return alert("اكتب عنوان التوصيل بالتفصيل لأنه منطقة أخرى");
   if(!ME){const {data,error}=await db.auth.signInAnonymously();if(error)return alert(error.message);ME=data.user;}
   localStorage.setItem("wesla_phone",ph);localStorage.setItem("wesla_addr",$("addr").value);
   await db.from("profiles").update({home_area_id:$("home").value||null}).eq("id",ME.id);
-  const {data:ord,error}=await db.from("orders").insert({customer_id:ME.id,merchant_id:(Object.values(CART)[0]||{}).mid||null,category:$("cat").value,request_text:$("req").value,delivery_address:$("addr").value,contact_phone:ph,delivery_area_id:($("dest").value&&$("dest").value!=="other")?$("dest").value:null}).select("id").single();
+  const {data:ord,error}=await db.from("orders").insert({customer_id:ME.id,merchant_id:(Object.values(CART)[0]||{}).mid||null,category:$("cat").value,request_text:$("req").value,delivery_address:$("addr").value,contact_phone:ph,delivery_area_id:$("dest").value!=="other"?$("dest").value:null,delivery_area:$("dest").value==="other"?"منطقة أخرى":((AREAS.find(x=>x.id===$("dest").value)||{}).name||null)}).select("id").single();
   if(!error&&ord&&Object.keys(CART).length){const rows=Object.entries(CART).map(([pid,c])=>({order_id:ord.id,product_id:pid,name:c.name,qty:c.qty}));const r2=await db.from("order_items").insert(rows);if(r2.error)alert("الطلب اتسجل لكن الأصناف ما اتحفظتش: "+r2.error.message);window.CART={};cartBar();}
   if(error)alert(error.message);else{$("req").value="";await refresh();alert("تم إرسال طلبك");view("home");}};
 
