@@ -179,7 +179,7 @@ function cartGo(){const L=Object.values(CART).map(c=>"• "+c.name+" × "+c.qty)
 function IMG(p,c){const s=(c==="produce"&&window.PIMG&&window.PIMG[p.name])||(c==="supermarket"&&window.MIMG&&window.MIMG[p.name]);return s?'<img class="mkimg" src="data:image/jpeg;base64,'+s+'" alt="">':"";}
 function MKTBOX(){return `<div class="mkbox"><label for="mkt">اكتب طلبك بالكلام</label><textarea id="mkt" rows="3" placeholder="مثال: عايز 2 كيلو طماطم، 3 علب لبن، 1 كرتونة بيض"></textarea><button type="button" onclick="mktGo()">كمّل الطلب</button></div>`;}
 function mktGo(){const t=($("mkt").value||"").trim();if(!t){$("mkt").focus();return;}CUR=CUR||"supermarket";toForm(CUR);$("req").value=t+"\n(السعر يتحدد مع الفاتورة)";}
-window.MENUS={"a28cce59-9442-4069-a5bf-8d888221b3d5":["6-menu_33_01.jpg","7-menu_33_02.jpg","3-menu_33_03.jpg","4-menu_33_04.jpg","5-menu_33_05.jpg"]};
+window.MENUS={"a28cce59-9442-4069-a5bf-8d888221b3d5":["4-menu_33_04.jpg","5-menu_33_05.jpg","6-menu_33_01.jpg","7-menu_33_02.jpg","3-menu_33_03.jpg"]};
 function MZ(u){const d=document.createElement("div");d.className="zoomov";d.innerHTML=`<img src="${u}" alt="">`;d.onclick=()=>d.remove();document.body.appendChild(d);}
 function MGAL(a){return `<div class="mgal"><p class="mgn">المنيو الرسمي، اضغط على الصورة للتكبير</p>`+a.map(u=>`<img src="${u}" alt="" onclick="MZ(this.src)">`).join("")+`</div>`;}
 async function loadShops(c){
