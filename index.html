@@ -212,7 +212,7 @@ async function loadShops(c){
   const LG=await window.LGP;
   if(tok!==window.LST)return;
   const ec=$("emptycard");if(ec)ec.hidden=!!(m&&m.length);if(!m||!m.length)return;
-  const {data:pr}=await db.from("products").select("id,merchant_id,name,price,section").in("merchant_id",m.map(x=>x.id)).eq("is_available",true).order("section").order("name");
+  let pr=[];{const _ids=m.map(x=>x.id);for(let f=0;;f+=1000){const {data:pg}=await db.from("products").select("id,merchant_id,name,price,section").in("merchant_id",_ids).eq("is_available",true).order("name").order("id").range(f,f+999);if(!pg||!pg.length)break;pr=pr.concat(pg);if(pg.length<1000)break;}}
   if(tok!==window.LST)return;
   const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
   (pr||[]).forEach(p=>window.PINFO[p.id]=p);
