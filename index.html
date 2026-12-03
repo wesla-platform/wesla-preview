@@ -56,7 +56,7 @@ body.mkt main,body.mkt #catv{max-width:1200px!important}
       <button class="tile pc t5" data-c="produce"><img class="pci" src="2-v2-produce.jpg" alt=""><b>سوق وصلة</b></button>
       <button class="tile pc t3" data-c="home_cooking"><img class="pci" src="1-3-v2-home.jpg" alt=""><b>ركن الأكل البيتي</b></button>
       <button class="tile pc t1" data-c="restaurant"><img class="pci" src="1-v2-restaurants.jpg" alt=""><b>مطاعم</b></button>
-      <button class="tile pc t2" data-c="pharmacy"><img class="pci" src="6-pharmacy-v2.jpg" alt=""><b>صيدليات</b></button>
+      <button class="tile pc t2" data-c="pharmacy"><img class="pci" src="2-6-pharmacy-v2.jpg" alt=""><b>صيدليات</b></button>
       <button class="tile pc t4" data-c="supermarket"><img class="pci" src="4-v2-supermarket.jpg" alt=""><b>سوبر ماركت وصلة</b></button>
       <button class="tile pc t6" data-c="poultry"><img class="pci" src="5-v2-chicken.jpg" alt=""><b>فراخ</b></button>
       <button class="tile pc t7" data-c="baladi_meat"><img class="pci" src="7-meat.jpg" alt=""><b>لحمة بلدي</b></button>
@@ -191,7 +191,7 @@ function MGAL(a){return `<div class="mgal"><p class="mgn">المنيو الرس�
 async function loadShops(c){
   const tok=(window.LST=(window.LST||0)+1);
   $("shops").innerHTML="";
-  window.CATIM=window.CATIM||{"restaurant":"1-v2-restaurants.jpg","pharmacy":"6-pharmacy-v2.jpg","home_cooking":"1-3-v2-home.jpg","supermarket":"4-v2-supermarket.jpg","produce":"2-v2-produce.jpg","poultry":"5-v2-chicken.jpg","baladi_meat":"7-meat.jpg","imported_meat":"6-v2-imported.jpg","services":"10-services.jpg"};window.CATTT={"restaurant":"مطاعم","pharmacy":"صيدليات","home_cooking":"ركن الأكل البيتي","supermarket":"سوبر ماركت وصلة","produce":"سوق وصلة","poultry":"فراخ","baladi_meat":"لحمة بلدي","imported_meat":"لحمة مستوردة",services:"خدمات البيت"};;
+  window.CATIM=window.CATIM||{"restaurant":"1-v2-restaurants.jpg","pharmacy":"2-6-pharmacy-v2.jpg","home_cooking":"1-3-v2-home.jpg","supermarket":"4-v2-supermarket.jpg","produce":"2-v2-produce.jpg","poultry":"5-v2-chicken.jpg","baladi_meat":"7-meat.jpg","imported_meat":"6-v2-imported.jpg","services":"10-services.jpg"};window.CATTT={"restaurant":"مطاعم","pharmacy":"صيدليات","home_cooking":"ركن الأكل البيتي","supermarket":"سوبر ماركت وصلة","produce":"سوق وصلة","poultry":"فراخ","baladi_meat":"لحمة بلدي","imported_meat":"لحمة مستوردة",services:"خدمات البيت"};;
   $("catban").innerHTML=CATIM[c]?`<div class="pc ban"><img class="pci" src="${CATIM[c]}" alt=""><b>${CATTT[c]}</b></div>`:"";
   if(c==="services"){const ec0=$("emptycard");if(ec0)ec0.hidden=true;$("shops").innerHTML=SRVBOX();return;}
   let {data:m}=await db.from("merchants").select("id,name,area,logo_url,source_note,phone").eq("category",c).eq("is_active",true).order("name");
