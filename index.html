@@ -224,7 +224,7 @@ function view(v){$("homev").hidden=v!=="home";$("catv").hidden=v!=="cat";$("form
 function toForm(c){CUR=c;if(!$("addr").value)$("addr").value=localStorage.getItem("wesla_addr")||"";$("cat").value=({services:"plumbing"})[c]||c;view("form");}
 document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==="anywhere")toForm(c);else{CUR=c;loadShops(c);$("cattitle").textContent=CN[c];$("subs").innerHTML=c==="home_cooking"?`<div class="card" style="border-color:#084155"><b>🍲 ع الحلة</b><p style="margin:6px 0">قائمة الأكل البيتي على موقعها الخاص.</p><a href="https://3al7ella.github.io/" target="_blank" rel="noopener"><button class="alt" type="button">افتح قائمة ع الحلة</button></a></div>`:"";view("cat");}});
 $("back1").onclick=()=>view("home");$("back2").onclick=()=>view("home");$("tofrm").onclick=()=>toForm(CUR);
-$("accb").onclick=()=>{if(ME&&!ME.is_anonymous){scrollTo(0,document.body.scrollHeight);return;}$("auth").open=true;$("auth").scrollIntoView({behavior:"smooth"});};
+$("accb").onclick=()=>{const A=$("auth");A.open=true;setTimeout(()=>{window.scrollTo({top:A.getBoundingClientRect().top+window.scrollY-80,behavior:"smooth"});},60);};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 refresh().then(loadAreas);
 </script>
