@@ -303,7 +303,7 @@ async function doSearch(q){
   ps.forEach(p=>{window.PINFO[p.id]=p});
   let h="";
   if(ms.length){h+='<div class="mks">محلات</div>'+ms.map(x=>`<div class="sm" onclick="goShop('${x.id}','${x.category}')">${x.logo_url?`<img class="hlogo" src="${esc(x.logo_url)}" alt="">`:`<span class="hav">${esc(String(x.name).slice(0,2))}</span>`}<div><b>${esc(x.name)}</b><small>${esc((window.CN&&CN[x.category])||"")}${x.area?" · "+esc(x.area):""}</small></div></div>`).join("");}
-  if(ps.length){h+='<div class="mks">أصناف</div>'+ps.map(p=>{const mn=((mm[p.merchant_id]||{}).name)||"";return `<div class="sp"><div><b>${esc(p.name)}</b><small>${esc(mn)}</small></div><div style="display:flex;align-items:center;gap:8px"><span class="pr">${p.price!=null?esc(p.price)+" ج.م":"يتحدد مع الفاتورة"}</span><div class="stp"><button type="button" onclick="cartAdd('${p.id}',-1)">\u2212</button><span id="q-${p.id}">${(CART[p.id]||{qty:0}).qty}</span><button type="button" onclick="cartAdd('${p.id}',1)">+</button></div></div></div>`}).join("");}
+  if(ps.length){h+='<div class="mks">أصناف</div>'+ps.map(p=>{const mn=((mm[p.merchant_id]||{}).name)||"";return `<div class="sp"><div><b>${esc(p.name)}</b><small>${esc(mn)}</small></div><div style="display:flex;align-items:center;gap:8px"><span class="pr" dir="ltr">${p.price!=null?esc(p.price)+" ج.م":"يتحدد مع الفاتورة"}</span><div class="stp" dir="ltr"><button type="button" onclick="cartAdd('${p.id}',-1)">\u2212</button><span id="q-${p.id}">${(CART[p.id]||{qty:0}).qty}</span><button type="button" onclick="cartAdd('${p.id}',1)">+</button></div></div></div>`}).join("");}
   if(!h)h='<div class="sempty">مفيش نتائج لـ«'+esc(q)+'». جرّب كلمة تانية.</div>';
   box.innerHTML=h;
 }
